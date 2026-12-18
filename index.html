@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GW from a browser terminal</title>
+<style>
+  :root { --bg:#0f1115; --panel:#151820; --line:#262b36; --text:#d7dce5; --dim:#8a93a3; --accent:#50a0ff; --ok:#3cb068; --err:#fa7614; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 system-ui,sans-serif; }
+  body { display:flex; flex-direction:column; height:100dvh; min-height:520px; }
+  header { padding:8px 14px; border-bottom:1px solid var(--line); display:flex; gap:6px 14px; align-items:baseline; flex-wrap:wrap; }
+  header h1 { font-size:15px; margin:0; font-weight:600; }
+  #opt { margin-left:auto; font-size:13px; cursor:pointer; user-select:none; white-space:nowrap; }
+  header span { color:var(--dim); font-size:13px; }
+  main { flex:1; min-height:0; display:flex; flex-direction:column; }
+  /* Terminal on top, GW underneath at the full width of the page. */
+  #term { flex:0 0 34%; min-height:150px; display:flex; flex-direction:column; border-bottom:1px solid var(--line); background:var(--panel);
+          font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+  #out { flex:1; overflow:auto; padding:10px 12px 4px; white-space:pre-wrap; word-break:break-all; overscroll-behavior:contain; }
+  #out .cmd { color:#fff; }
+  #out .cmd::before { content:'$ '; color:var(--ok); }
+  #out .err { color:var(--err); }
+  #out .note { color:var(--dim); }
+  #out .try { color:var(--accent); cursor:pointer; }
+  #out .try:hover { text-decoration:underline; }
+  #line { display:flex; padding:4px 12px 8px; }
+  #line label { color:var(--ok); padding-right:1ch; }
+  #in { flex:1; min-width:0; background:none; border:0; outline:0; color:#fff; font:inherit; padding:0; border-radius:0; }
+  #view { flex:1; min-height:0; position:relative; background:#09090d; }
+  #viewer { position:absolute; inset:0; }
+  #empty { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--dim); text-align:center; padding:20px; }
+  @media (max-width:700px) {
+    header { padding:6px 10px; }
+    header span { display:none; }
+    #term { flex-basis:40%; }
+    #out { padding:8px 10px 2px; }
+    #out .try { padding:3px 0; }
+    #line { padding:4px 10px 8px; }
+    /* 16px stops iOS zooming the page when the input is focused. */
+    #in, #line label { font-size:16px; }
+  }
+</style>
+<header>
+  <h1>GW from a browser terminal</h1>
+  <span>samtools runs in the page (biowasm); <code>gw</code> opens its files in the GW canvas. Nothing is uploaded.</span>
+  <label id="opt"><input type="checkbox" id="newwin"> Open GW in a new window</label>
+</header>
+<main>
+  <section id="term">
+    <div id="out" aria-live="polite"></div>
+    <div id="line"><label for="in">$</label><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" disabled placeholder="starting…"></div>
+  </section>
+  <section id="view">
+    <div id="empty">The GW window opens here when you run <code>&nbsp;gw&nbsp;</code> in the terminal.</div>
+    <div id="viewer"></div>
+  </section>
+</main>
+<script src="https://biowasm.com/cdn/v3/aioli.js"></script>
+<script type="module" src="./app.js"></script>
+</html>

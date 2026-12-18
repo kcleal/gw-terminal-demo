@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GW</title>
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#09090d}#viewer{width:100%;height:100dvh}</style>
+<div id="viewer"></div>
+<script type="module">
+// Opened by the terminal page, which reaches in for window.gwViewer and drives it.
+import {createViewer} from './gw/embed.js';
+window.gwViewer = createViewer(document.querySelector('#viewer'), {blank: true, focus: true});
+</script>
+</html>
